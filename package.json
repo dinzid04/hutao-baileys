@@ -1,6 +1,6 @@
 {
   "name": "@whiskeysockets/baileys",
-  "version": "8.7.0",
+  "version": "8.7.1",
   "description": "HuTao-Baileys: Enhanced WhatsApp Web Multi-Device API (E2EE v2, Audio Sticker iOS/Android, Spoiler & ViewOnceV2)",
   "keywords": [
     "whatsapp",
@@ -20,19 +20,8 @@
     "engine-requirements.js"
   ],
   "scripts": {
-    "build:all": "tsc && typedoc",
-    "build:docs": "typedoc",
     "build:tsc": "tsc",
-    "changelog:last": "conventional-changelog -p angular -r 2",
-    "changelog:preview": "conventional-changelog -p angular -u",
-    "gen:protobuf": "sh WAProto/GenerateStatics.sh",
-    "lint": "eslint src --ext .js,.ts,.jsx,.tsx",
-    "lint:fix": "eslint src --fix --ext .js,.ts,.jsx,.tsx",
-    "prepack": "",
-    "prepare": "",
-    "preinstall": "node ./engine-requirements.js",
-    "release": "release-it",
-    "test": "jest"
+    "gen:protobuf": "sh WAProto/GenerateStatics.sh"
   },
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
@@ -55,28 +44,6 @@
     "protobufjs": "^7.2.4",
     "uuid": "^9.0.0",
     "ws": "^8.13.0"
-  },
-  "devDependencies": {
-    "@adiwajshing/eslint-config": "github:adiwajshing/eslint-config",
-    "@types/got": "^9.6.11",
-    "@types/jest": "^27.5.1",
-    "@types/node": "^16.0.0",
-    "@types/sharp": "^0.29.4",
-    "@types/ws": "^8.0.0",
-    "conventional-changelog-cli": "^2.2.2",
-    "eslint": "^8.0.0",
-    "jest": "^27.0.6",
-    "jimp": "^0.16.1",
-    "link-preview-js": "^3.0.0",
-    "open": "^8.4.2",
-    "qrcode-terminal": "^0.12.0",
-    "release-it": "^15.10.3",
-    "sharp": "^0.30.5",
-    "ts-jest": "^27.0.3",
-    "ts-node": "^10.8.1",
-    "typedoc": "^0.24.7",
-    "typescript": "^4.6.4",
-    "json": "^11.0.0"
   },
   "peerDependencies": {
     "link-preview-js": "^3.0.0",
