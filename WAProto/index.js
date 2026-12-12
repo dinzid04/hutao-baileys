@@ -3931,6 +3931,7 @@ export const proto = $root.proto = (() => {
         AIRichResponseMessage.prototype.submessages = $util.emptyArray;
         AIRichResponseMessage.prototype.unifiedResponse = null;
         AIRichResponseMessage.prototype.contextInfo = null;
+        AIRichResponseMessage.prototype.originalRecipientMetadata = null;
 
         AIRichResponseMessage.create = function create(properties) {
             return new AIRichResponseMessage(properties);
@@ -3949,6 +3950,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.AIRichResponseUnifiedResponse.encode(m.unifiedResponse, w.uint32(26).fork()).ldelim();
             if (m.contextInfo != null && Object.hasOwnProperty.call(m, "contextInfo"))
                 $root.proto.ContextInfo.encode(m.contextInfo, w.uint32(34).fork()).ldelim();
+            if (m.originalRecipientMetadata != null && Object.hasOwnProperty.call(m, "originalRecipientMetadata"))
+                $root.proto.AIRichResponseUnifiedResponse.encode(m.originalRecipientMetadata, w.uint32(42).fork()).ldelim();
             return w;
         };
 
@@ -3981,6 +3984,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 4: {
                         m.contextInfo = $root.proto.ContextInfo.decode(r, r.uint32(), undefined, n + 1);
+                        break;
+                    }
+                case 5: {
+                        m.originalRecipientMetadata = $root.proto.AIRichResponseUnifiedResponse.decode(r, r.uint32(), undefined, n + 1);
                         break;
                     }
                 default:
@@ -4035,6 +4042,11 @@ export const proto = $root.proto = (() => {
                     throw TypeError(".proto.AIRichResponseMessage.contextInfo: object expected");
                 m.contextInfo = $root.proto.ContextInfo.fromObject(d.contextInfo, n + 1);
             }
+            if (d.originalRecipientMetadata != null) {
+                if (typeof d.originalRecipientMetadata !== "object")
+                    throw TypeError(".proto.AIRichResponseMessage.originalRecipientMetadata: object expected");
+                m.originalRecipientMetadata = $root.proto.AIRichResponseUnifiedResponse.fromObject(d.originalRecipientMetadata, n + 1);
+            }
             return m;
         };
 
@@ -4064,6 +4076,9 @@ export const proto = $root.proto = (() => {
             }
             if (m.contextInfo != null && m.hasOwnProperty("contextInfo")) {
                 d.contextInfo = $root.proto.ContextInfo.toObject(m.contextInfo, o);
+            }
+            if (m.originalRecipientMetadata != null && m.hasOwnProperty("originalRecipientMetadata")) {
+                d.originalRecipientMetadata = $root.proto.AIRichResponseUnifiedResponse.toObject(m.originalRecipientMetadata, o);
             }
             return d;
         };
@@ -37969,6 +37984,7 @@ export const proto = $root.proto = (() => {
 
         MemberLabel.prototype.label = "";
         MemberLabel.prototype.labelTimestamp = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+        MemberLabel.prototype.showAdminBadge = false;
 
         MemberLabel.create = function create(properties) {
             return new MemberLabel(properties);
@@ -37981,6 +37997,8 @@ export const proto = $root.proto = (() => {
                 w.uint32(10).string(m.label);
             if (m.labelTimestamp != null && Object.hasOwnProperty.call(m, "labelTimestamp"))
                 w.uint32(16).int64(m.labelTimestamp);
+            if (m.showAdminBadge != null && Object.hasOwnProperty.call(m, "showAdminBadge"))
+                w.uint32(24).bool(m.showAdminBadge);
             return w;
         };
 
@@ -38003,6 +38021,10 @@ export const proto = $root.proto = (() => {
                     }
                 case 2: {
                         m.labelTimestamp = r.int64();
+                        break;
+                    }
+                case 3: {
+                        m.showAdminBadge = r.bool();
                         break;
                     }
                 default:
@@ -38034,6 +38056,9 @@ export const proto = $root.proto = (() => {
                 else if (typeof d.labelTimestamp === "object")
                     m.labelTimestamp = new $util.LongBits(d.labelTimestamp.low >>> 0, d.labelTimestamp.high >>> 0).toNumber();
             }
+            if (d.showAdminBadge != null) {
+                m.showAdminBadge = Boolean(d.showAdminBadge);
+            }
             return m;
         };
 
@@ -38048,6 +38073,7 @@ export const proto = $root.proto = (() => {
                     d.labelTimestamp = o.longs === String ? n.toString() : o.longs === Number ? n.toNumber() : n;
                 } else
                     d.labelTimestamp = o.longs === String ? "0" : 0;
+                d.showAdminBadge = false;
             }
             if (m.label != null && m.hasOwnProperty("label")) {
                 d.label = m.label;
@@ -38057,6 +38083,9 @@ export const proto = $root.proto = (() => {
                     d.labelTimestamp = o.longs === String ? String(m.labelTimestamp) : m.labelTimestamp;
                 else
                     d.labelTimestamp = o.longs === String ? longToString(m.labelTimestamp) : o.longs === Number ? longToNumber(m.labelTimestamp) : m.labelTimestamp;
+            }
+            if (m.showAdminBadge != null && m.hasOwnProperty("showAdminBadge")) {
+                d.showAdminBadge = m.showAdminBadge;
             }
             return d;
         };

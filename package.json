@@ -1,7 +1,7 @@
 {
   "name": "@whiskeysockets/baileys",
-  "version": "8.7.1",
-  "description": "HuTao-Baileys: Enhanced WhatsApp Web Multi-Device API (E2EE v2, Audio Sticker iOS/Android, Spoiler & ViewOnceV2)",
+  "version": "8.8.0",
+  "description": "HuTao-Baileys: Enhanced WhatsApp Web Multi-Device API (MemberLabel showAdminBadge, Native AIRich/sendAIRich, E2EE v2, Audio Sticker iOS/Android, Spoiler & ViewOnceV2)",
   "keywords": [
     "whatsapp",
     "baileys",
